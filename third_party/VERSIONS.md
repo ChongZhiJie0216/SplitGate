@@ -3,11 +3,11 @@
 二进制文件不进 git。用 `third_party/fetch.ps1` 下载到 `third_party/downloads/`、校验 SHA256、解压到 `third_party/bin/`。
 
 SplitGate 只用 sing-box（默认只下载它）。openconnect、Wintun、Olm 只给第 0 阶段脚本用（第 3 阶段评估：不打包 openconnect.exe；sing-box 不需要另附 wintun.dll），要 `fetch.ps1 -All` 才下载。
-核实日期：2026-10-26。
+核实日期：2026-10-26；sing-box 2026-12-28 从 1.14.4 升到 1.14.11（1.14.4 的 SHA256 是 `99185d75d314a07dbba4a130c8ad986cbeb629a07927975636b341ca61f991df`，与 Release digest 一致）。
 
 | 组件 | 版本 | 下载文件 | 来源 | SHA256 | 校验依据 | 签名 |
 |---|---|---|---|---|---|---|
-| sing-box | 1.14.4（2026-10-24 发布） | `sing-box-1.14.4-windows-amd64.zip` | https://github.com/SagerNet/sing-box/releases/download/v1.14.4/sing-box-1.14.4-windows-amd64.zip | `99185d75d314a07dbba4a130c8ad986cbeb629a07927975636b341ca61f991df` | 与 GitHub Release 公布的 digest 一致 | exe 无签名 |
+| sing-box | 1.14.11（2026-12-23 发布） | `sing-box-1.14.11-windows-amd64.zip` | https://github.com/SagerNet/sing-box/releases/download/v1.14.11/sing-box-1.14.11-windows-amd64.zip | `8cccfc8e6c8f1fe5c52095f62140b86c0b507a94b94010db4281b7dec7c27405` | 本次下载算出的值（2026-12-28，云端读不到 Release digest，维护者到 Release 页面对照） | exe 无签名 |
 | openconnect | v9.21（2026-06-16 tag） | `openconnect-installer-MinGW64-GnuTLS.exe`（NSIS 安装包，只用 7-Zip 解压，不安装） | https://gitlab.com/openconnect/openconnect/-/jobs/14877945030/artifacts/raw/openconnect-installer-MinGW64-GnuTLS.exe（tag v9.21 的 CI 任务 `MinGW64/GnuTLS`） | `6ee9e8eb9bc59ef70bb0717df7f99703f8a2ccd11d8e45d58a61f9a2e6ef7d00` | 官方不公布校验和；这是本次下载算出的值 | **无签名** |
 | Wintun | 0.14.1 | `wintun-0.14.1.zip` | https://www.wintun.net/builds/wintun-0.14.1.zip | `07c256185d6ee3652e09fa55c0b673e2624b565e02c4b9091c79ca7d2f24ef51` | 与 wintun.net 公布值一致 | DLL 由 WireGuard LLC 签名 |
 | Olm | 1.10.1（2026-10-02） | `olm_windows_amd64.exe` | https://github.com/fosrl/olm/releases/download/1.10.1/olm_windows_amd64.exe | `7ca1ca7f3e64d4590e9c93e57f99039727117f9ac403025f2f386af897e23563` | 与 GitHub Release digest 一致 | Fossorial Inc. 签名（Valid） |

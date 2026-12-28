@@ -11,9 +11,9 @@ $bin = Join-Path $root 'bin'
 $sevenZip = 'C:\Program Files\7-Zip\7z.exe'
 
 $items = @(
-    @{ Name = 'sing-box'; File = 'sing-box-1.14.4-windows-amd64.zip'
-       Url = 'https://github.com/SagerNet/sing-box/releases/download/v1.14.4/sing-box-1.14.4-windows-amd64.zip'
-       Sha = '99185d75d314a07dbba4a130c8ad986cbeb629a07927975636b341ca61f991df' },
+    @{ Name = 'sing-box'; File = 'sing-box-1.14.11-windows-amd64.zip'
+       Url = 'https://github.com/SagerNet/sing-box/releases/download/v1.14.11/sing-box-1.14.11-windows-amd64.zip'
+       Sha = '8cccfc8e6c8f1fe5c52095f62140b86c0b507a94b94010db4281b7dec7c27405' },
     @{ Name = 'openconnect'; File = 'openconnect-installer-MinGW64-GnuTLS-v9.21.exe'
        Url = 'https://gitlab.com/openconnect/openconnect/-/jobs/14877945030/artifacts/raw/openconnect-installer-MinGW64-GnuTLS.exe'
        Sha = '6ee9e8eb9bc59ef70bb0717df7f99703f8a2ccd11d8e45d58a61f9a2e6ef7d00' },

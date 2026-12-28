@@ -46,7 +46,7 @@ SplitGate（暂定名）是一个 Windows 桌面客户端：连接一个 VPN 出
 | --- | --- | --- |
 | 应用外壳 | Tauri 2（Rust） | 进程管理、配置读写、凭据存取、路由监视、IPC |
 | 前端 | React 18 + TypeScript + Vite | 状态管理用 zustand，UI 组件库自选（建议 shadcn/ui） |
-| 分流核心 | sing-box 1.14.4（Tauri sidecar） | TUN 入站、按域名 / 程序分流、DNS 分流、Clash API、API 服务；同时提供 OpenConnect 和 WireGuard 出口 |
+| 分流核心 | sing-box 1.14.11（Tauri sidecar；2026-12-28 从 1.14.4 升级） | TUN 入站、按域名 / 程序分流、DNS 分流、Clash API、API 服务；同时提供 OpenConnect 和 WireGuard 出口 |
 | Cisco 出口 | sing-box OpenConnect endpoint | 第 0 阶段 V3a 实测可用（AnyLink 服务器，账号密码 + 组别） |
 | Pangolin 出口 | 官方 Pangolin 客户端（用户自己安装） | 需 Pangolin 服务器 1.24 及以上（Exit Node）；SplitGate 不打包它 |
 | WireGuard 出口 | sing-box WireGuard endpoint | 不需要额外 sidecar |
