@@ -4,7 +4,7 @@
 # libcronet.dll from the sing-box zip is NOT copied: it is only for the naive outbound (tested 2026-10-26).
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-$expected = '1.14.4'
+$expected = '1.14.11'
 $src = Join-Path $root 'third_party\bin\sing-box\sing-box.exe'
 if (-not (Test-Path $src)) { Write-Host "[ERROR] $src not found. Run: powershell -ExecutionPolicy Bypass -File third_party\fetch.ps1"; exit 1 }
 
