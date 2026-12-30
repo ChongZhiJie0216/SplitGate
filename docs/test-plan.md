@@ -289,14 +289,14 @@ $env:SPLITGATE_PRETEND_VERSION='0.18.0'; .\SplitGate.exe
 - [x] “同时连”选“（不用）”再连接：只连学校 Cisco，和以前一样
 - [x] 让家里 WireGuard 不勾任何规则集再连接：提示“「家里 WireGuard」没有勾选任何开着的规则集……”，不会连接
 
-## S. v0.28.1 sing-box 升到 1.14.11
+## S. v0.28.1 sing-box 升到 1.14.11 — 2026-12-30 维护者实测全部通过
 
 准备：`git pull` 后先跑 `powershell -ExecutionPolicy Bypass -File third_party\fetch.ps1`（会下载新的 sing-box 并检查 SHA256），再双击 `build.bat`。
 
-- [ ] 到 https://github.com/SagerNet/sing-box/releases/tag/v1.14.11 看 `sing-box-1.14.11-windows-amd64.zip` 的 sha256，和 `third_party/VERSIONS.md` 记的一样
-- [ ] “关于”页的 sing-box 显示 1.14.11
-- [ ] 只连学校 Cisco：能连上，Xbox / 学校那边的网页正常
-- [ ] 只连家里 WireGuard（走热点）：能连上，家里设备网页打得开
-- [ ] “同时连”两个出口：R 部分的第 4、5 项照样通过
-- [ ] （可选）Pangolin 出口：能连上
-- [ ] （可选）规则集里程序名故意写成大小写不同（例 `FIREFOX.EXE`）：照样走 VPN
+- [x] 到 https://github.com/SagerNet/sing-box/releases/tag/v1.14.11 看 `sing-box-1.14.11-windows-amd64.zip` 的 sha256，和 `third_party/VERSIONS.md` 记的一样
+- [x] “关于”页的 sing-box 显示 1.14.11
+- [x] 只连学校 Cisco：能连上，Xbox / 学校那边的网页正常
+- [x] 只连家里 WireGuard（走热点）：能连上，家里设备网页打得开
+- [x] “同时连”两个出口：R 部分的第 4、5 项照样通过
+- [x] （可选）Pangolin 出口：能连上
+- [x] （可选）规则集里程序名故意写成大小写不同（例 `FIREFOX.EXE`）：照样走 VPN
