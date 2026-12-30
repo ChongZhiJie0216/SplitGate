@@ -13,6 +13,7 @@ import Empty from "../components/Empty";
 import Icon from "../components/Icon";
 import { useApp } from "../store/app";
 import { fileName } from "../lib/format";
+import RouteEditor from "./RouteEditor";
 
 const L = T.canvasPage;
 const COLUMN_X: Record<Column, number> = { program: 0, rule: 340, exit: 660 };
@@ -65,13 +66,15 @@ export default function CanvasPage() {
   const [onlyVpn, setOnlyVpn] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  // 编辑路由：没连接时也能用（v0.29.0）。
+  const [editing, setEditing] = useState(false);
 
   useEffect(() => {
     load();
   }, [load]);
 
   useEffect(() => {
-    if (!connected || paused) return;
+    if (!connected || paused || editing) return;
     let alive = true;
     const tick = () =>
       ipc
@@ -84,7 +87,7 @@ export default function CanvasPage() {
       alive = false;
       clearInterval(t);
     };
-  }, [connected, paused]);
+  }, [connected, paused, editing]);
 
   const { nodes, edges, flowNodes, members, sets } = useMemo(() => {
     // 出口顺序和后端一样：使用中的是 "vpn"，同时连的是 "vpn-2"。
@@ -109,11 +112,22 @@ export default function CanvasPage() {
   }, [connections, rulesets, view, onlyVpn, status, selected]);
   const picked = flowNodes.find((n) => n.id === selected) ?? null;
 
-  if (!connected) {
+  const editToggle = (
+    <label className="check">
+      <input type="checkbox" checked={editing} onChange={(e) => (setEditing(e.target.checked), setSelected(null))} />
+      {L.editToggle}
+    </label>
+  );
+
+  if (!connected || editing) {
     return (
-      <div className="card">
-        <h2>{T.nav.canvas}</h2>
-        <Empty icon="canvas" text={L.notConnected} />
+      <div className={editing ? "card canvas-card" : "card"}>
+        <div className="row conn-head">
+          <h2>{T.nav.canvas}</h2>
+          {connected && <TrafficBadges traffic={traffic} />}
+        </div>
+        <div className="row">{editToggle}</div>
+        {editing ? <RouteEditor /> : <Empty icon="canvas" text={L.notConnected} />}
       </div>
     );
   }
@@ -125,6 +139,7 @@ export default function CanvasPage() {
         <TrafficBadges traffic={traffic} />
       </div>
       <div className="row">
+        {editToggle}
         <label className="check">
           <input type="checkbox" checked={onlyVpn} onChange={(e) => setOnlyVpn(e.target.checked)} />
           {L.onlyVpn}

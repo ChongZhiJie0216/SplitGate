@@ -1295,3 +1295,92 @@ summary.update-ver {
 .sub-field p {
   margin: 0;
 }
+
+/* 流量画布：编辑路由（v0.29.0） */
+.route-hint {
+  margin: 0 0 8px;
+}
+
+.canvas-wrap.route-wrap {
+  height: calc(100vh - 290px);
+}
+
+.route-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  height: auto;
+  min-height: 0;
+}
+
+.route-node {
+  cursor: default;
+}
+
+.route-node.off {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+.route-node.idle {
+  opacity: 0.7;
+}
+
+.route-node .react-flow__handle {
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+
+.route-node.rule .react-flow__handle {
+  cursor: crosshair;
+}
+
+.route-node.exit.direct .react-flow__handle {
+  background: var(--muted);
+}
+
+.canvas-wrap .route-edge.picked .react-flow__edge-path {
+  stroke: var(--accent);
+  stroke-width: 3px !important;
+}
+
+.route-edge.to-direct .react-flow__edge-path {
+  stroke-dasharray: 4 4;
+  stroke: var(--line);
+}
+
+.route-edge-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: all;
+}
+
+.route-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 8px 2px 6px;
+  font-size: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.route-remove:hover:not(:disabled) {
+  color: var(--bad);
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.route-remove:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

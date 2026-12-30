@@ -1,7 +1,7 @@
 // 流量画布的数据：把连接列表整理成“程序 → 规则 → 出口”三列。
 // sing-box 只告诉我们命中了合并后的哪条规则，看不出是哪个规则集；这里按规则集的内容在前端再比一次，
 // 好让中间一列显示 Xbox / Steam / 家里内网 这样的名字。
-import { isVpn, type Connection, type RuleSet } from "./ipc";
+import { isVpn, type Connection, type Profile, type ProfilesView, type RuleSet } from "./ipc";
 import { fileName } from "./format";
 
 export type Column = "program" | "rule" | "exit";
@@ -151,4 +151,80 @@ export function buildFlow(
   const order = (n: FlowNode) => (n.vpn ? 0 : 1);
   const sorted = [...nodes.values()].sort((a, b) => order(a) - order(b) || b.bytes - a.bytes);
   return { nodes: sorted, edges: [...edges.values()], members };
+}
+
+// ---- 编辑路由（v0.29.0）：左边规则集，右边 Profile，一条线 = 这个 Profile 勾选了这个规则集 ----
+
+export type RouteRole = "first" | "second" | "idle";
+
+export interface RouteSetNode {
+  id: string;
+  ruleset: RuleSet;
+  /** 实际走哪个出口：连到的正在用的出口里排前面的那个（使用中优先）；null = 直连。 */
+  via: Profile | null;
+}
+
+export interface RouteExitNode {
+  id: string;
+  profile: Profile;
+  role: RouteRole;
+}
+
+export interface RouteLink {
+  id: string;
+  /** 规则集方块的 id（s:规则集 id）。 */
+  source: string;
+  /** Profile 方块的 id（p:Profile id）；直连的虚线是 "direct"。 */
+  target: string;
+  setId: string;
+  profileId: string | null;
+  /** 正在用的出口、开着的规则集：真的会生效的线。 */
+  live: boolean;
+}
+
+export const routeSetId = (id: string) => `s:${id}`;
+export const routeExitId = (id: string) => `p:${id}`;
+export const ROUTE_DIRECT = "direct";
+
+/** 把规则集和 Profile 整理成编辑用的图：出口顺序是 使用中、同时连、其他。 */
+export function buildRoutes(sets: RuleSet[], view: ProfilesView | null): { sets: RouteSetNode[]; exits: RouteExitNode[]; links: RouteLink[] } {
+  const role = (id: string): RouteRole => (id === view?.active ? "first" : id === view?.second ? "second" : "idle");
+  const rank: Record<RouteRole, number> = { first: 0, second: 1, idle: 2 };
+  const exits = (view?.profiles ?? [])
+    .map((p) => ({ id: routeExitId(p.profile.id), profile: p.profile, role: role(p.profile.id) }))
+    .sort((a, b) => rank[a.role] - rank[b.role]);
+  const inUse = exits.filter((e) => e.role !== "idle");
+  const known = new Set(sets.map((s) => s.id));
+  const links: RouteLink[] = [];
+  for (const e of exits) {
+    for (const setId of e.profile.ruleset_ids) {
+      if (!known.has(setId)) continue;
+      const set = sets.find((s) => s.id === setId)!;
+      links.push({
+        id: `${routeSetId(setId)}->${e.id}`,
+        source: routeSetId(setId),
+        target: e.id,
+        setId,
+        profileId: e.profile.id,
+        live: e.role !== "idle" && set.enabled,
+      });
+    }
+  }
+  const nodes = sets.map((ruleset) => ({
+    id: routeSetId(ruleset.id),
+    ruleset,
+    via: inUse.find((e) => e.profile.ruleset_ids.includes(ruleset.id))?.profile ?? null,
+  }));
+  // 没连到正在用的出口的规则集：画一条虚线到“直连”，只是提示，不能改。
+  for (const n of nodes) {
+    if (!n.via) links.push({ id: `${n.id}->${ROUTE_DIRECT}`, source: n.id, target: ROUTE_DIRECT, setId: n.ruleset.id, profileId: null, live: false });
+  }
+  return { sets: nodes, exits, links };
+}
+
+/** 勾上 / 取消一个规则集，返回新的 Profile（没变化时返回 null）。 */
+export function toggleRoute(profile: Profile, setId: string, on: boolean): Profile | null {
+  const has = profile.ruleset_ids.includes(setId);
+  if (has === on) return null;
+  return { ...profile, ruleset_ids: on ? [...profile.ruleset_ids, setId] : profile.ruleset_ids.filter((x) => x !== setId) };
 }
